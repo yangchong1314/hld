@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hld-status-light": {
+      "command": "node",
+      "args": ["mcp-server/mcp_stdio.cjs"]
+    }
+  }
+}

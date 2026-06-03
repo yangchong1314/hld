@@ -1,0 +1,45 @@
+.pixel-sprite {
+  --pixel-size: 5px;
+  display: grid;
+  gap: 0;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.pixel-sprite__pixel {
+  width: var(--pixel-size);
+  height: var(--pixel-size);
+  border-radius: 1px;
+  background: rgba(20, 20, 28, 0.92);
+}
+
+.pixel-sprite--off .pixel-sprite__pixel {
+  background: rgba(55, 58, 68, 0.95);
+}
+
+.pixel-sprite--red .pixel-sprite__pixel {
+  background: #1a0a0c;
+}
+
+.pixel-sprite--yellow .pixel-sprite__pixel {
+  background: #1a1608;
+}
+
+.pixel-sprite--green .pixel-sprite__pixel {
+  background: #081a10;
+}
+
+.lamp-lens--lit .pixel-sprite--red .pixel-sprite__pixel {
+  background: #2d080c;
+}
+
+.lamp-lens--lit .pixel-sprite--yellow .pixel-sprite__pixel {
+  background: #2a2208;
+}
+
+.lamp-lens--lit .pixel-sprite--green .pixel-sprite__pixel {
+  background: #082818;
+}
+
+.lamp-lens--lit .pixel-sprite--off .pixel-sprite__pixel {
+  background: #252830;
+}

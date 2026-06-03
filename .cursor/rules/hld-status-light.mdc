@@ -1,0 +1,31 @@
+---
+description: 每次对话必须调用 AI 指示器状态灯（开始黄、结束绿/红）
+alwaysApply: true
+---
+
+# AI 指示器状态灯（强制）
+
+控制桌面 **AI指示器**（WebSocket 端口见 `%APPDATA%/hld/config.json` 中的 `port`，默认 `8187`）。**每次对话都必须调用，不得跳过。**
+
+## 调用方式（按优先级）
+
+1. **MCP 工具**（首选）：`hld-status-light` → `set_status`，参数 `status`：`red` | `yellow` | `green` | `off`
+2. **MCP 不可用时**（备用，必须执行）：
+
+```bash
+node -e "process.env.HLD_CONFIG_PATH=process.env.APPDATA+'/hld/config.json';require('C:/Users/73608/Desktop/person-code/hld/mcp-server/ws_client.js').send_status('yellow')"
+```
+
+将 `'yellow'` 换成对应状态。
+
+## 必须执行的时机
+
+- **开始处理用户消息** → `yellow`
+- **任务成功结束** → `green`
+- **失败/报错** → `red`
+- **纯闲聊** → `off`
+
+## 硬性要求
+
+- 必须真正发起 MCP 或 shell 调用，不得只说明不执行。
+- WebSocket 未连接时，提示用户先启动 **AI指示器**。

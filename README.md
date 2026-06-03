@@ -1,46 +1,58 @@
-# Getting Started with Create React App
+# AI 指示器（hld）
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+桌面悬浮红绿灯 / 像素小人指示器，通过 WebSocket 接收 MCP 状态（支持 Cursor、Claude Desktop、Windsurf、VS Code 等 MCP 客户端）。
 
-## Available Scripts
+## 开发调试（与 Agivar 一致：一条命令起 Electron）
 
-In the project directory, you can run:
+在**项目根目录**执行（Windows 本机 PowerShell / CMD 推荐；WSL 下 Electron 窗口可能无法显示）：
 
-### `npm start`
+```bash
+npm install
+npm run dev
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+或：
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm start
+```
 
-### `npm test`
+（`start` 已指向 `dev`，不再单独打开浏览器。）
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+会同时启动：
 
-### `npm run build`
+1. **渲染进程**：CRA 开发服务器 `http://127.0.0.1:3000`（`BROWSER=none`，不自动开浏览器）
+2. **Electron 主进程**：加载上述地址，弹出透明悬浮窗（红绿灯界面）
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+首次运行若卡在 `Downloading Electron binary...`，请等待下载完成，不要 Ctrl+C 中断。
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 常见问题
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| 现象 | 原因 | 处理 |
+|------|------|------|
+| 终端里 `electron exited with code 0` 且 renderer 也停了 | 已有安装版/旧 dev 实例占用了单实例锁，Electron 秒退；旧版 `concurrently -k` 会连带杀掉 CRA | 任务管理器结束 **AI指示器** / **Electron** 后重跑 `npm run dev`；若 CRA 仍在跑，可另开终端执行 `npm run dev:electron` |
+| 关闭悬浮窗后 dev 终端仍挂着 | 正常：隐藏不等于退出，WebSocket 仍在 | 菜单 **退出**，或设置里 **退出程序** |
+| 端口 8187 冲突 | 安装版与 dev 同时跑 | 结束其中一个，或在设置里改端口 |
 
-### `npm run eject`
+### 与 `npm start`（旧 CRA 行为）的区别
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+| 命令 | 行为 |
+|------|------|
+| `npm run dev` / `npm start` | Electron 悬浮窗 + 热更新（**日常开发用这个**） |
+| `npm run dev:renderer` | 仅 CRA，不启 Electron（一般不需要） |
+| `npm run build` | 生产构建到 `build/` |
+| `npm run dist:win` | 打 Windows 安装包 |
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Agivar 使用 `electron-vite` 的 `npm run dev`；本项目是 CRA + Electron，用 `concurrently` 达到同样「一条命令、只出桌面窗」的效果。
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## MCP
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+见 [MCP_USAGE.md](./MCP_USAGE.md)。stdio 入口：`npm run mcp:stdio`。
 
-## Learn More
+## 打包
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm run dist:win
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+产物在 `release/`。

@@ -1,0 +1,36 @@
+.pixel-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pixel-indicator__housing {
+  background: linear-gradient(160deg, #2a3140 0%, #12161e 100%);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow:
+    0 4px 22px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pixel-indicator__label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.pixel-indicator--yellow .lamp-content {
+  animation: pixel-bob 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes pixel-bob {
+  from {
+    transform: translateY(1px);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
